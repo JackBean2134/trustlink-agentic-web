@@ -1,0 +1,59 @@
+1
+00:00:00,800 --> 00:00:02,500
+TrustLink — signed identities for open agentic websites.
+
+2
+00:00:02,700 --> 00:00:08,800
+Two connected open agentic websites — a payroll console and an audit site.
+
+3
+00:00:08,800 --> 00:00:15,760
+Runs entirely in your browser on your own AI key. All data is simulated.
+
+4
+00:00:16,010 --> 00:00:22,800
+Each site publishes a signed identity.
+
+5
+00:00:22,800 --> 00:00:29,600
+Payroll fetches Audit's signature, manifest and network from another origin.
+
+6
+00:00:29,600 --> 00:00:36,500
+It re-hashes both files and verifies both EIP-191 signatures in this browser.
+
+7
+00:00:36,500 --> 00:00:43,490
+The signer must match the pinned address 0x3C44...93BC. One changed byte fails.
+
+8
+00:00:43,740 --> 00:00:52,000
+Bring a free Google AI Studio key in AI model settings — stored only for this origin.
+
+9
+00:00:52,000 --> 00:01:00,000
+Ask the auditor to review BATCH-0001: 2 employees, 780,000 cents.
+
+10
+00:01:00,000 --> 00:01:08,800
+Before the cross-site call, a consent card names the partner and the action.
+
+11
+00:01:08,800 --> 00:01:16,000
+The auditor verifies the partner's signature first, then asks for the audit policy.
+
+12
+00:01:16,000 --> 00:01:22,178
+Audit's bridge shares only that one read-only action with the Payroll origin.
+
+13
+00:01:22,430 --> 00:01:30,600
+TrustLink Audit publishes its demo policy: completeness, a >1,000,000-cent flag, and a demo boundary.
+
+14
+00:01:30,600 --> 00:01:40,780
+Issue a demo report directly — every report is marked demo, and nothing moves real money.
+
+15
+00:01:41,030 --> 00:01:56,380
+Signed identities. A pinned signer. Consent before cross-site actions. Live sites and source code are linked on the Devpost page. Thanks for watching.

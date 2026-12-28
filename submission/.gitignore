@@ -1,0 +1,7 @@
+# Local-only recording and rendering artifacts.
+# The published demo video is linked from SUBMISSION.md and YOUTUBE_UPLOAD.md.
+TrustLink-demo.mp4
+voice-*.mp3
+voiceover-final.wav
+voiceover-final.m4a
+make_video.py
