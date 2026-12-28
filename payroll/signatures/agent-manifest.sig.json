@@ -1,0 +1,21 @@
+{
+  "version": "trustlink-signature/v1",
+  "site": "TrustLink Payroll",
+  "network": "trustlink_payroll",
+  "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "scheme": "EIP-191 personal_sign over a SHA-256 digest statement",
+  "issuedAt": "2026-12-28T11:18:44.841Z",
+  "note": "Signed with a public demo-only key. Never use these keys for real assets.",
+  "artifacts": [
+    {
+      "path": "agent-manifest.json",
+      "sha256": "182d39cc6cd1c3ce402574c7c68a9b1c755f35ea0053d132a2e71e6f77588144",
+      "signature": "0xcaf855d286f980850209f2fdc62753c3a5efe7daa63523ef02cb127fd2b77be01c3515aafab26b29db51dbe77b1661ff8017c62b5ed56f92c45bba94e6b579361c"
+    },
+    {
+      "path": "trustlink_payroll.network.json",
+      "sha256": "dd37c9273fcad8fc62409585ae3f3f77f3a4545ae43992f7bbb298362c82f8ec",
+      "signature": "0xe19a9139d6b12c528e3abe20061b5084f7e9925ba7950fbf0d8896cac2a9cf643c1c9f984073df735bbe3b7f8c733a13a8033962bafe525977456df2fdb759561b"
+    }
+  ]
+}

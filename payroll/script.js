@@ -2,7 +2,7 @@
 // The page's own buttons, the agent runtime (through site-actions.js) and the
 // confirmation dialog (through site.js) all call the same methods on App.page.
 
-class PayrollPage {
+export class PayrollPage {
   constructor() {
     // Demo data only. No real employees, wallets, money or on-chain transactions.
     this.employees = [
@@ -16,6 +16,16 @@ class PayrollPage {
     this.lastPayroll = null;
     this.batchCounter = 0;
     this.payrollCounter = 0;
+    // Pinned peer identity. The expected signer is in this page's code, so swapping both
+    // the peer's files and its signature file still fails verification.
+    this.peer = {
+      label: "TrustLink Audit",
+      baseUrl: "http://localhost:8084/",
+      homepage: "http://localhost:8084/",
+      network: "trustlink_audit",
+      signaturePath: "signatures/agent-manifest.sig.json",
+      expectedSigner: "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    };
   }
 
   catalogIds() {
@@ -30,12 +40,22 @@ class PayrollPage {
       stagedBatch: this.stagedBatch ? structuredClone(this.stagedBatch) : null,
       lastPayroll: this.lastPayroll ? structuredClone(this.lastPayroll) : null,
       demo: true,
+      partnerLinks: [
+        { label: this.peer.label, url: this.peer.homepage, networkUrl: `${this.peer.baseUrl}${this.peer.network}` },
+      ],
+      partnerLink: this.peer.homepage,
+      peerIdentity: {
+        label: this.peer.label,
+        expectedSigner: this.peer.expectedSigner,
+        signedArtifacts: ["agent-manifest.json", `${this.peer.network}.network.json`],
+      },
       limits: {
         canSubmit: "Only a staged batch can be submitted once; this demo never sends real payments or transactions.",
         cannot: [
           "No real money or on-chain transfer",
           "No bank account or payroll tax filing",
           "No employee records outside this page",
+          "No legal, tax or accounting certification (TrustLink Audit issues demo reports only)",
         ],
       },
     };
@@ -121,14 +141,77 @@ class PayrollPage {
   }
 
   /**
-   * Placeholder for the signed-identity layer (Day 9). It will fetch the audit peer's
-   * signature file and verify the signed manifest/network hashes in the browser.
+   * Verify the audit peer's signed identity in the browser. Fetches the peer's
+   * signatures/agent-manifest.sig.json plus each signed public artifact, checks the
+   * SHA-256 of the raw bytes, verifies the EIP-191 signature, and pins the signer to
+   * peer.expectedSigner. Read-only.
    */
-  verifyPeerSignature() {
-    return {
-      ok: false,
-      reason: "No signed audit peer is configured yet.",
-    };
+  async verifyPeerSignature() {
+    const peer = this.peer;
+    if (!peer?.expectedSigner) {
+      return { ok: false, verified: false, reason: "No signed audit peer is configured yet." };
+    }
+    try {
+      const { sha256Hex, verifyTrustLinkSignature } = await import("./vendor/trustlink-verify.js");
+      const sigUrl = new URL(peer.signaturePath, peer.baseUrl).href;
+      const sigResponse = await fetch(sigUrl, { cache: "no-store" });
+      if (!sigResponse.ok) {
+        return { ok: false, verified: false, reason: `The peer's signature file answered HTTP ${sigResponse.status}.` };
+      }
+      const sigDoc = await sigResponse.json();
+      if (sigDoc?.version !== "trustlink-signature/v1" || !Array.isArray(sigDoc.artifacts) || typeof sigDoc.signer !== "string") {
+        return { ok: false, verified: false, reason: "The peer's signature file is malformed or uses an unsupported version." };
+      }
+      const checks = [];
+      for (const artifact of sigDoc.artifacts) {
+        const artifactUrl = new URL(artifact.path, peer.baseUrl).href;
+        const response = await fetch(artifactUrl, { cache: "no-store" });
+        if (!response.ok) {
+          checks.push({ path: artifact.path, hashMatches: false, signatureValid: false, error: `HTTP ${response.status}` });
+          continue;
+        }
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const sha256 = await sha256Hex(bytes);
+        const hashMatches = sha256 === artifact.sha256;
+        const signatureValid = await verifyTrustLinkSignature({
+          signer: sigDoc.signer,
+          path: artifact.path,
+          sha256,
+          signature: artifact.signature,
+        });
+        checks.push({ path: artifact.path, sha256, expectedSha256: artifact.sha256, hashMatches, signatureValid });
+      }
+      const signerMatches = sigDoc.signer.toLowerCase() === peer.expectedSigner.toLowerCase();
+      const artifactsValid = checks.length > 0 && checks.every((check) => check.hashMatches && check.signatureValid);
+      const verified = signerMatches && artifactsValid;
+      let reason;
+      if (verified) {
+        reason = `Signed identity verified for ${peer.label}: both artifacts match the pinned signer ${peer.expectedSigner}.`;
+      } else if (!signerMatches) {
+        reason = `Signer mismatch: signed by ${sigDoc.signer}, expected ${peer.expectedSigner}.`;
+      } else {
+        reason = "At least one signed artifact was modified or has an invalid signature.";
+      }
+      return {
+        ok: true,
+        verified,
+        peer: peer.label,
+        network: peer.network,
+        signer: sigDoc.signer,
+        expectedSigner: peer.expectedSigner,
+        signerMatches,
+        scheme: sigDoc.scheme,
+        issuedAt: sigDoc.issuedAt,
+        artifacts: checks,
+        reason,
+      };
+    } catch (error) {
+      return {
+        ok: false,
+        verified: false,
+        reason: `Could not verify the peer signature: ${error?.message || String(error)}`,
+      };
+    }
   }
 }
 
@@ -186,6 +269,21 @@ function renderManualUi() {
     submitButton.onclick = () => {
       const result = page.submitPayroll({ expectedVersion: page.version });
       showResult(result);
+    };
+  }
+  const verifyButton = document.querySelector("#verify-peer");
+  if (verifyButton) {
+    verifyButton.onclick = async () => {
+      verifyButton.disabled = true;
+      verifyButton.textContent = "Checking peer signature…";
+      try {
+        const result = await page.verifyPeerSignature();
+        const verifyOutput = document.querySelector("#verify-output");
+        if (verifyOutput) verifyOutput.textContent = JSON.stringify(result, null, 2);
+      } finally {
+        verifyButton.disabled = false;
+        verifyButton.textContent = "Verify peer signature";
+      }
     };
   }
   showResult({ ok: true, state: page.getState() });

@@ -1,0 +1,21 @@
+{
+  "version": "trustlink-signature/v1",
+  "site": "TrustLink Audit",
+  "network": "trustlink_audit",
+  "signer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "scheme": "EIP-191 personal_sign over a SHA-256 digest statement",
+  "issuedAt": "2026-12-28T11:18:44.850Z",
+  "note": "Signed with a public demo-only key. Never use these keys for real assets.",
+  "artifacts": [
+    {
+      "path": "agent-manifest.json",
+      "sha256": "eb2a77f1c30365e16a4a052f73a74052fefd123ab0b334c9aa4c8dc7d9f9a49e",
+      "signature": "0x985db65fd1212201e91ebe4bd2e81412012380093426fc231aeefa11fd1417ed1c86489bf1b843e66b804030f37f15d1cad64d80f86bdfc023c374edd41ab0ed1c"
+    },
+    {
+      "path": "trustlink_audit.network.json",
+      "sha256": "a1f6eaa0a9677184fa111ecac1078d13a9f998664e026c609a24f9d6013e3e75",
+      "signature": "0x5b457020929284dfa338f679f5376a93e3b1d27d6b4fda922c574927bde832fe5e39d03946266adf063e7fa6d6486eb389f8857884fe7e80ea3f5cb84bf0e67b1c"
+    }
+  ]
+}

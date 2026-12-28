@@ -23,11 +23,13 @@
     "mock": false,
     "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "http://localhost:8084"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only. A signed audit peer will be added later."
+    "note": "Calls only the audit partner in allowed_peers (TrustLink Audit), after the visitor agrees."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

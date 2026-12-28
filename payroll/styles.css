@@ -112,6 +112,12 @@ button:hover { filter: brightness(0.98); }
 }
 
 .assistant { margin-top: 24px; }
+.identity-card { margin-top: 20px; }
+.rules { margin: 10px 0 14px; padding-left: 20px; }
+.rules li { margin-bottom: 8px; }
+.audit-form { display: grid; gap: 10px; }
+.audit-form label { display: grid; gap: 4px; font-size: 0.88rem; color: var(--muted); }
+.audit-form input { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--ink); background: #fff; }
 .assistant-note { color: var(--muted); font-size: 0.86rem; }
 #assistant-status { font-size: 0.9rem; color: var(--muted); }
 

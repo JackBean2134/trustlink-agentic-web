@@ -1,0 +1,75 @@
+{
+  "brand": "TrustLink Audit",
+  "networks": [
+    {
+      "name": "trustlink_audit",
+      "front_man": "trustlink_audit_agent",
+      "hocon": "./trustlink_audit.network.json",
+      "description": "Read the demo compliance audit policy, check the dual-approval threshold, and issue a demo audit report for a proposed payroll batch.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What does the demo audit policy say about dual approval?",
+        "Issue a demo audit report for batch BATCH-0001 with 2 employees and a total of 780000 cents.",
+        "Can you move the payroll money for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This audit peer serves approved callers through its action bridge. It does not call other sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "trustlink_audit",
+    "front_man": "trustlink_audit_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3b2a6b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "trustlink_audit",
+        "front_man": "trustlink_audit_agent",
+        "aliases": [
+          "trustlink_audit",
+          "trustlink_audit_agent"
+        ],
+        "url": "trustlink_audit"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_audit_policy",
+      "issue_audit_report"
+    ]
+  }
+}

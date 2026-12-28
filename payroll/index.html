@@ -52,6 +52,16 @@
         </section>
       </div>
 
+      <section id="identity" class="card identity-card">
+        <p class="eyebrow">Signed identity layer</p>
+        <h2>Verify the TrustLink Audit peer</h2>
+        <p class="muted">Fetches the audit peer's <code>signatures/agent-manifest.sig.json</code>, re-hashes its manifest and network file, verifies both EIP-191 signatures in your browser, and pins the signer to <code>0x3C44…93BC</code>. If a file is changed after signing, this check fails.</p>
+        <div class="actions-row">
+          <button id="verify-peer" type="button" class="primary">Verify peer signature</button>
+        </div>
+        <pre id="verify-output" class="output" aria-live="polite"></pre>
+      </section>
+
       <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask TrustLink Payroll</h2>
         <p>Ask about the demo roster, stage a payroll batch, submit it after confirmation, or check a peer site's signed identity.</p>
