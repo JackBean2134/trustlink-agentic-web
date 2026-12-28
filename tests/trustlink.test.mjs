@@ -23,7 +23,7 @@ test("payroll stages, validates and submits a demo batch", () => {
   const initial = page.getState();
   assert.equal(initial.demo, true);
   assert.equal(initial.employees.length, 4);
-  assert.equal(initial.partnerLink, "http://localhost:8084/");
+  assert.equal(initial.partnerLink, "https://trustlink-audit.surge.sh/");
 
   const invalid = page.stageBatch({ employeeIds: [] });
   assert.equal(invalid.ok, false);
@@ -140,7 +140,7 @@ test("payroll pins the audit signer and allows only the audit peer", async () =>
     await readFile(path.join(root, "payroll", "trustlink_payroll.network.json"), "utf8"),
   );
   const text = JSON.stringify(network);
-  assert.ok(text.includes("http://localhost:8084/trustlink_audit"), "network must name the audit peer URL");
+  assert.ok(text.includes("https://trustlink-audit.surge.sh/trustlink_audit"), "network must name the audit peer URL");
   assert.ok(text.includes("website_verify_peer_signature"), "auditor must expose signature verification");
 });
 

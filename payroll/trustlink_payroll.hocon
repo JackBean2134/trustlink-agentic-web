@@ -24,7 +24,7 @@
     },
 
     "link_labels": {
-        "http://localhost:8084/trustlink_audit": "TrustLink Audit"
+        "https://trustlink-audit.surge.sh/trustlink_audit": "TrustLink Audit"
     },
 
     "commondefs": {
@@ -131,7 +131,7 @@ Do not call render_cruse.
             "tools": [
                 "website_get_payroll_state",
                 "website_verify_peer_signature",
-                "http://localhost:8084/trustlink_audit"
+                "https://trustlink-audit.surge.sh/trustlink_audit"
             ]
         }
     ]

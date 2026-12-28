@@ -20,8 +20,8 @@ export class PayrollPage {
     // the peer's files and its signature file still fails verification.
     this.peer = {
       label: "TrustLink Audit",
-      baseUrl: "http://localhost:8084/",
-      homepage: "http://localhost:8084/",
+      baseUrl: "https://trustlink-audit.surge.sh/",
+      homepage: "https://trustlink-audit.surge.sh/",
       network: "trustlink_audit",
       signaturePath: "signatures/agent-manifest.sig.json",
       expectedSigner: "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",

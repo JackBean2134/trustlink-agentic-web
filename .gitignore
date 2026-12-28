@@ -2,3 +2,5 @@ node_modules/
 *.log
 *.err.log
 .DS_Store
+.surge/
+tools/surge-login-driver.mjs

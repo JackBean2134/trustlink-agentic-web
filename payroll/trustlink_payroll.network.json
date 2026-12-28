@@ -17,7 +17,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8084/trustlink_audit": "TrustLink Audit"
+    "https://trustlink-audit.surge.sh/trustlink_audit": "TrustLink Audit"
   },
   "commondefs": {
     "replacement_strings": {
@@ -74,7 +74,7 @@
       "tools": [
         "website_get_payroll_state",
         "website_verify_peer_signature",
-        "http://localhost:8084/trustlink_audit"
+        "https://trustlink-audit.surge.sh/trustlink_audit"
       ]
     },
     {

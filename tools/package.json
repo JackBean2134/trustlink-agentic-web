@@ -11,6 +11,8 @@
   "license": "ISC",
   "dependencies": {
     "esbuild": "^0.25.12",
+    "surge": "^0.59.0",
+    "vercel": "^69.10.0",
     "viem": "^2.58.15"
   }
 }

@@ -4,6 +4,8 @@ TrustLink is a submission for the **Cognizant Open Agentic Web Challenge**. It s
 
 Everything runs in the visitor's browser on the visitor's own model key. The two sites are plain static files. There is no server, no database, no real money and no legal certification.
 
+**Live demo:** [TrustLink Payroll](https://trustlink-payroll.surge.sh/) → [TrustLink Audit](https://trustlink-audit.surge.sh/) (both HTTPS, CORS enabled). Source: [JackBean2134/trustlink-agentic-web](https://github.com/JackBean2134/trustlink-agentic-web).
+
 ## What is in this repository
 
 | Path | What it is |
@@ -22,8 +24,8 @@ Both sites were built with the official Cognizant `agentic-web` skill and valida
 
 ```
                      ┌──────────────────────────────────────────────┐
-   visitor's browser │  TrustLink Payroll  (http://localhost:8083)   │
-   one BYOK key      │                                              │
+   visitor's browser │  TrustLink Payroll                            │
+   one BYOK key      │  (https://trustlink-payroll.surge.sh)        │
                      │  trustlink_payroll_assistant                 │
                      │    ├─ website_get_payroll_state  (read)       │
                      │    ├─ website_stage_batch        (write)      │
@@ -36,7 +38,8 @@ Both sites were built with the official Cognizant `agentic-web` skill and valida
                                          │ consent card → then fetch
                                          ▼
                      ┌──────────────────────────────────────────────┐
-                     │  TrustLink Audit  (http://localhost:8084)     │
+                     │  TrustLink Audit                             │
+                     │  (https://trustlink-audit.surge.sh)          │
                      │  trustlink_audit_agent                        │
                      │    ├─ website_get_audit_policy  (read, shared)│
                      │    └─ website_issue_audit_report (demo write) │
@@ -81,6 +84,27 @@ sha256: <lowercase hex sha256 of the raw file bytes>
 ```
 
 Pin the expected signer in the calling site's code. Signing both the manifest and the network file stops a swap of the peer's instructions or allowed peers. The keys in `tools/sign-sites.mjs` are well-known Hardhat test keys and are **demo only**.
+
+## Live demo
+
+Open **https://trustlink-payroll.surge.sh/**:
+
+1. Click **Verify peer signature** — it fetches `https://trustlink-audit.surge.sh/signatures/agent-manifest.sig.json`, verifies both EIP-191 signatures and the pinned signer, and returns `verified: true`.
+2. Expand **⚙ AI model settings**, paste a free Google AI Studio key, and select **Save and start**.
+3. Ask *"Ask TrustLink Audit to review the demo payroll batch BATCH-0001 for 2 employees, total 780000 cents."* Approve the consent card when it names **TrustLink Audit**.
+4. Open **https://trustlink-audit.surge.sh/** to use the audit site directly.
+
+The live sites are hosted on Surge with `cors: *` and HTTPS forced. To redeploy from `trustlink/`:
+
+```powershell
+cd tools
+npx surge ../payroll trustlink-payroll.surge.sh
+npx surge ../audit trustlink-audit.surge.sh
+npx surge trustlink-payroll.surge.sh config --cors '*'
+npx surge trustlink-audit.surge.sh config --cors '*'
+```
+
+Surge does not upload dotfiles, so `/.well-known/*` discovery files return 404 there; the manifests, networks, action bridges and signature files are served normally. `payroll/_headers` and `audit/_headers` remain in the repository for hosts that support them (Netlify / Cloudflare Pages).
 
 ## Try it locally
 
@@ -129,20 +153,22 @@ npx esbuild verify-core.js --bundle --format=esm --minify --outfile=../payroll/v
 ## Verification
 
 - `node --test tests/*.test.mjs` — **5/5 pass**: payroll batch rules, audit policy/report rules, signature verification, tamper/wrong-signer rejection, pinned peer/allowed_peers, and payroll's own signed artifacts.
-- Official `conformance/check_site.mjs http://localhost:8083/ --local-site` with a real Google AI Studio free key — **Result: PASS**. All scripted page checks, flow checks, secret checks and the real-model P2 check passed. P2 was verified with `models/gemini-3.8-flash` over the Google AI Studio provider.
-- Official `check_partner.mjs http://localhost:8084/trustlink_audit --origin http://localhost:8083` — reports the audit network is callable by Payroll.
+- Official `conformance/check_site.mjs --scripted-only` on the live URLs — **Result: PASS** for both `https://trustlink-payroll.surge.sh/` and `https://trustlink-audit.surge.sh/` (published files, CORS, network, partner link, page flow, irreversible-action confirmation, key routing).
+- Official `conformance/check_site.mjs http://localhost:8083/ --local-site` with a real Google AI Studio free key — **Result: PASS** in an earlier run, including the real-model P2 check with `models/gemini-3.8-flash`. Google AI Studio may return HTTP 503 under high demand; the page shows the provider error and the demo remains usable without the assistant.
+- Official `check_partner.mjs http://localhost:8084/trustlink_audit --origin http://localhost:8083` — reported the audit network is callable by Payroll.
 - Both sites pass `build_network.mjs --check` with no errors or warnings.
 
 ### Hosting note
 
-Both `payroll/_headers` and `audit/_headers` send `Access-Control-Allow-Origin: *` on the public agent files **and** `/signatures/agent-manifest.sig.json`, and set the worker CSP on `/runtime/sandbox-worker.js`. Any static host can serve these folders; the two sites should be on different origins so the consent card and the per-origin key storage work as designed.
+Both `payroll/_headers` and `audit/_headers` send `Access-Control-Allow-Origin: *` on the public agent files **and** `/signatures/agent-manifest.sig.json`, and set the worker CSP on `/runtime/sandbox-worker.js`. The current live hosts use Surge's domain-level `cors: *` setting instead. Any static host can serve these folders; the two sites must stay on different origins so the consent card and per-origin key storage work as designed.
 
 ## Linked site
 
-- **Partner network URL (local):** `http://localhost:8084/trustlink_audit`. Before public hosting, replace it in `payroll/trustlink_payroll.hocon` (`tools`, `link_labels`), `payroll/agent-manifest.json` (`allowed_peers`), `payroll/script.js` (`peer.baseUrl`, `peer.homepage`), and `audit/bridge/bridge-actions.js` (`CALLERS`), then rebuild and re-sign.
+- **Live URLs:** Payroll `https://trustlink-payroll.surge.sh/` · Audit `https://trustlink-audit.surge.sh/` · Audit network URL `https://trustlink-audit.surge.sh/trustlink_audit`.
+- **Where the link is configured:** `payroll/trustlink_payroll.hocon` (`tools`, `link_labels`), `payroll/agent-manifest.json` (`allowed_peers`), `payroll/script.js` (`peer.baseUrl`, `peer.homepage`), and `audit/bridge/bridge-actions.js` (`CALLERS`). Rebuild both sites and run `node tools/sign-sites.mjs` after changing them.
 - **Consent card:** shows "TrustLink Audit" and the first 140 characters of the request. **Always allow** skips the card for that host until the page is reloaded.
 - **What a request contains:** the batch id, employee count and total cents only. The assistant is told never to put names, emails, phone numbers or private data in a partner request; the runtime does not filter request text, so the visitor checks the card before allowing.
-- **How the partner runs:** in the visitor's browser, on the visitor's key, with only the actions Audit's bridge shares with `http://localhost:8083` (`get_audit_policy`, read-only). A partner call costs more than the card's token estimate.
+- **How the partner runs:** in the visitor's browser, on the visitor's key, with only the actions Audit's bridge shares with `https://trustlink-payroll.surge.sh` and `http://localhost:8083` (`get_audit_policy`, read-only). A partner call costs more than the card's token estimate.
 - **What the visitor gets back:** the partner's audit decision and findings; no forms and no personal details.
 
 ## Safety and scope

@@ -7,7 +7,7 @@ class BridgeActions {
    * Exact origins allowed to call these reads. Add the deployed Payroll origin here when
    * it changes; never use "*" because audit reports can contain caller-supplied subjects.
    */
-  static CALLERS = ["http://localhost:8083"];
+  static CALLERS = ["https://trustlink-payroll.surge.sh", "http://localhost:8083"];
 
   static registerActions(actions) {
     actions.register(BridgeActions.readPolicyAction());
