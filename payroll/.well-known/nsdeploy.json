@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trustlink_payroll",
+      "front_man": "trustlink_payroll_assistant",
+      "aliases": [
+        "trustlink_payroll",
+        "trustlink_payroll_assistant"
+      ],
+      "url": "trustlink_payroll"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

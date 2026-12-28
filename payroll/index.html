@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TrustLink Payroll: a demo payroll site with a signed-identity agent network.">
+    <title>TrustLink Payroll · Demo</title>
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#">TrustLink <span>Payroll</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#roster">Roster</a>
+        <a href="#batch">Staged batch</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Open Agentic Web Challenge · Demo</p>
+        <h1>Payroll that agents can check,<br>not just chat about.</h1>
+        <p class="lede">A demo payroll console with an agent network and a signed-identity layer. Everything here is simulated: no real money, wallets or transactions.</p>
+        <span class="badge">Demo data only</span>
+      </section>
+
+      <div class="grid">
+        <section id="roster" class="card">
+          <h2>Demo roster</h2>
+          <p class="muted">Pick employees to stage a batch. Salaries are simulated USDC amounts.</p>
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Role</th><th>Monthly</th><th>Pick</th></tr>
+            </thead>
+            <tbody id="employee-rows"></tbody>
+          </table>
+          <div class="actions-row">
+            <button id="stage-batch" type="button" class="primary">Stage selected batch</button>
+          </div>
+        </section>
+
+        <section id="batch" class="card">
+          <h2>Staged batch &amp; manual controls</h2>
+          <p class="muted">The page works without the assistant. Submitting creates a demo receipt and cannot be undone in this session.</p>
+          <div class="actions-row">
+            <button id="submit-payroll" type="button" class="danger">Submit staged payroll</button>
+          </div>
+          <pre id="payroll-output" class="output" aria-live="polite"></pre>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask TrustLink Payroll</h2>
+        <p>Ask about the demo roster, stage a payroll batch, submit it after confirmation, or check a peer site's signed identity.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>TrustLink Payroll · Demo for the Cognizant Open Agentic Web Challenge · No real payments</footer>
+  </body>
+</html>

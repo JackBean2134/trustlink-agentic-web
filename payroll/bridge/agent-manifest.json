@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "trustlink_payroll"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
