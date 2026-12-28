@@ -1,0 +1,9 @@
+* text=auto
+
+# Signed artifacts must keep exact bytes/line endings so their SHA-256 matches.
+payroll/agent-manifest.json -text
+payroll/trustlink_payroll.network.json -text
+payroll/signatures/agent-manifest.sig.json -text
+audit/agent-manifest.json -text
+audit/trustlink_audit.network.json -text
+audit/signatures/agent-manifest.sig.json -text
